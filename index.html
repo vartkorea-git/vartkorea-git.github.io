@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=yes">
+<title>V-ART 브이아트 | 스페셜페인트 · 아트페인트 · 스투코 · 플라스터</title>
+<meta name="description" content="브이아트(V-ART)는 스페셜페인트, 아트페인트, 특수페인트, 스투코(Stucco), 플라스터(Plaster) 인테리어 시공 전문 업체입니다.">
+<meta property="og:title" content="V-ART 브이아트">
+<meta property="og:description" content="스페셜페인트 · 아트페인트 · 특수페인트 · 스투코 · 플라스터 시공 전문">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<style>
+  :root { --main: #5F4D41; --gold: #C9A46A; --dark: #1f2a24; }
+  html, body { height: 100%; }
+  body { font-family: 'Noto Sans KR', sans-serif; color: #222; }
+  .en { font-family: 'Montserrat', sans-serif; }
+  .text-color { color: var(--main) !important; }
+  .bg-color { background: var(--main) !important; }
+
+  /* ---------- fullpage (CSS scroll-snap) ---------- */
+  #fullpage { height: 100vh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  .section { height: 100vh; scroll-snap-align: start; position: relative; overflow: hidden; }
+  .section.auto { height: auto; }
+  @media (max-width: 991px), (max-height: 750px) {
+    #fullpage { scroll-snap-type: none; }
+    .section { height: auto; min-height: 100vh; }
+    .section.auto { min-height: 0; }
+  }
+
+  /* ---------- header ---------- */
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: .4s; }
+  header .inner { display: flex; align-items: center; justify-content: space-between; padding: 22px 40px; }
+  header .logo { font-family: 'Montserrat'; font-weight: 300; letter-spacing: .35em; font-size: 1.5rem; color: #fff; text-decoration: none; }
+  header .logo b { font-weight: 700; color: var(--gold); }
+  header nav a { color: #fff; text-decoration: none; padding: 0 22px; font-size: .95rem; letter-spacing: .05em; }
+  header nav a:hover { color: var(--gold); }
+  header.bg-white { box-shadow: 0 2px 16px rgba(0,0,0,.08); }
+  header.bg-white .logo, header.bg-white nav a { color: #222; }
+  header.bg-white .logo b { color: var(--main); }
+  #menuBtn { display: none; background: none; border: 0; color: inherit; font-size: 1.5rem; }
+  @media (max-width: 991px) {
+    header .inner { padding: 16px 20px; }
+    header nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; padding: 10px 0; }
+    header nav.open { display: block; }
+    header nav a { display: block; color: #222; padding: 12px 24px; }
+    #menuBtn { display: block; color: #fff; }
+    header.bg-white #menuBtn { color: #222; }
+  }
+
+  /* ---------- dots ---------- */
+  #fp-nav { position: fixed; right: 24px; top: 50%; transform: translateY(-50%); z-index: 60; list-style: none; margin: 0; padding: 0; }
+  #fp-nav li { margin: 14px 0; }
+  #fp-nav a { display: block; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.5); border: 1px solid rgba(0,0,0,.15); }
+  #fp-nav a.active { background: var(--gold); transform: scale(1.4); }
+  @media (max-width: 991px) { #fp-nav { display: none; } }
+
+  /* ---------- texture backgrounds (사진 대신 임시) ---------- */
+  .tex { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .tex::after { content: ""; position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light; opacity: .9; }
+  .tex-1 { background: linear-gradient(135deg, #3b2f27, #7a6453 55%, #a8927d); }
+  .tex-2 { background: linear-gradient(135deg, #2d3b36, #5a6e66 50%, #9fb0a6); }
+  .tex-3 { background: linear-gradient(135deg, #4a4038, #b8a690 60%, #e6dccd); }
+  .tex-4 { background: linear-gradient(160deg, #2b2b2b, #6b5f55 60%, #c2a983); }
+  .tex-5 { background: linear-gradient(120deg, #6b4e3d, #c79b74 55%, #f1dcc2); }
+  .tex-6 { background: linear-gradient(140deg, #23302b, #415a50 55%, #8aa597); }
+
+  /* ---------- section0: visual ---------- */
+  #section0 .swiper { height: 100%; }
+  #section0 .swiper-slide { position: relative; display: flex; align-items: center; }
+  #section0 .swiper-slide::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.35); z-index: 1; }
+  #section0 .caption { position: relative; z-index: 2; color: #fff; padding: 0 8vw; }
+  #section0 .caption .eyebrow { letter-spacing: .4em; font-size: .85rem; color: var(--gold); }
+  #section0 .caption h2 { font-family: 'Montserrat'; font-weight: 200; font-size: clamp(2.4rem, 6vw, 5.5rem); line-height: 1.1; margin: 18px 0; }
+  #section0 .caption p { font-weight: 300; font-size: 1.1rem; opacity: .9; }
+  #section0 .swiper-pagination-bullet { background: #fff; }
+  #section0 .swiper-pagination-bullet-active { background: var(--gold); }
+  .scroll-down { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); z-index: 5; color: #fff; font-size: .75rem; letter-spacing: .3em; text-align: center; }
+
+  /* ---------- section1: overview ---------- */
+  #section1 { display: flex; align-items: center; background: #f7f4f0; }
+  .about-img { height: 60vh; border-radius: 2px; position: relative; overflow: hidden; }
+  .stat b { font-family: 'Montserrat'; font-size: 2.6rem; font-weight: 300; color: var(--main); display: block; }
+
+  /* ---------- section2: services (dark) ---------- */
+  #section2 { display: flex; align-items: center; background: var(--dark); color: #eee; }
+  .svc { border: 1px solid rgba(255,255,255,.12); padding: 34px 28px; height: 100%; transition: .35s; }
+  .svc:hover { background: var(--main); border-color: var(--main); transform: translateY(-6px); }
+  .svc i { font-size: 1.8rem; color: var(--gold); }
+  .svc:hover i { color: #fff; }
+  .svc h4 { font-weight: 500; margin: 18px 0 6px; }
+  .svc small { font-family: 'Montserrat'; letter-spacing: .2em; color: #aaa; }
+
+  /* ---------- section3: portfolio ---------- */
+  #section3 { display: flex; align-items: center; background: #fff; }
+  .pf { position: relative; height: 32vh; min-height: 200px; overflow: hidden; cursor: pointer; }
+  .pf .tex { transition: transform .8s; }
+  .pf:hover .tex { transform: scale(1.08); }
+  .pf .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 20px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6)); z-index: 2; }
+  .pf .cap small { color: var(--gold); letter-spacing: .15em; font-family: 'Montserrat'; }
+
+  /* ---------- footer ---------- */
+  footer { background: #151a17; color: #aaa; padding: 60px 0 40px; }
+  footer a { color: #ddd; text-decoration: none; }
+  footer a:hover { color: var(--gold); }
+  footer .sns a { display: inline-flex; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid #444; border-radius: 50%; margin-right: 8px; }
+  [data-aos] { opacity: 0; transition: opacity .9s ease, transform .9s ease; }
+  [data-aos="fade-up"] { transform: translateY(40px); }
+  [data-aos="fade-right"] { transform: translateX(-40px); }
+  [data-aos="fade-left"] { transform: translateX(40px); }
+  [data-aos="zoom-in"] { transform: scale(.92); }
+  [data-aos].aos-animate { opacity: 1; transform: none; }
+  .test-badge { position: fixed; left: 16px; bottom: 16px; z-index: 70; background: var(--gold); color: #000; font-size: .75rem; padding: 6px 12px; border-radius: 20px; }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="inner">
+    <a class="logo" href="#section-0">V-<b>ART</b></a>
+    <nav id="gnb">
+      <a href="#section-1">브이아트 소개</a>
+      <a href="#section-2">시공 분야</a>
+      <a href="#section-3">시공 사례</a>
+      <a href="#section-4">문의하기</a>
+    </nav>
+    <button id="menuBtn" aria-label="메뉴"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<ul id="fp-nav"></ul>
+
+<div id="fullpage">
+
+  <!-- section0 : 메인 비주얼 -->
+  <div class="section" id="section-0">
+    <div id="section0" style="height:100%">
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="tex tex-1"></div>
+            <div class="caption"><div class="eyebrow en">SPECIAL PAINT</div><h2>공간에 질감을<br>입히다</h2><p>스페셜페인트 · 아트페인트 시공 전문 브이아트</p></div></div>
+          <div class="swiper-slide"><div class="tex tex-2"></div>
+            <div class="caption"><div class="eyebrow en">STUCCO WORK</div><h2>손끝으로 완성하는<br>벽의 표정</h2><p>유럽 정통 스투코 기법을 현장에 그대로</p></div></div>
+          <div class="swiper-slide"><div class="tex tex-3"></div>
+            <div class="caption"><div class="eyebrow en">PLASTER WORK</div><h2>시간이 지날수록<br>깊어지는 벽</h2><p>플라스터 · 특수페인트 인테리어 마감</p></div></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+      <div class="scroll-down en">SCROLL<br><i class="fa-solid fa-chevron-down mt-2"></i></div>
+    </div>
+  </div>
+
+  <!-- section1 : 소개 -->
+  <div class="section" id="section-1">
+    <div id="section1" style="height:100%; width:100%">
+      <div class="container py-5">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6" data-aos="fade-right">
+            <div class="about-img"><div class="tex tex-4"></div></div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left">
+            <p class="en text-color mb-2" style="letter-spacing:.3em">ABOUT V-ART</p>
+            <h2 class="display-6 fw-light mb-4">벽 하나로<br>공간의 분위기를 바꿉니다</h2>
+            <p class="text-secondary lh-lg">브이아트는 스페셜페인트, 아트페인트, 특수페인트, 스투코(Stucco), 플라스터(Plaster)를 인테리어 현장에서 직접 시공하는 전문 업체입니다. 주거 공간부터 카페·매장·호텔까지, 공간의 성격에 맞는 질감과 색을 제안하고 끝까지 책임지고 마감합니다.</p>
+            <div class="row mt-4 text-center">
+              <div class="col stat"><b>000+</b><small>시공 현장</small></div>
+              <div class="col stat"><b>00년</b><small>시공 경력</small></div>
+              <div class="col stat"><b>5</b><small>전문 분야</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- section2 : 시공 분야 -->
+  <div class="section" id="section-2">
+    <div id="section2" style="height:100%; width:100%">
+      <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+          <p class="en mb-2" style="letter-spacing:.3em; color:var(--gold)">OUR WORK</p>
+          <h2 class="display-6 fw-light">시공 분야</h2>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg" data-aos="fade-up" data-aos-delay="0"><div class="svc"><i class="fa-solid fa-paint-roller"></i><h4>스페셜페인트</h4><small>SPECIAL PAINT</small><p class="mt-3 mb-0 small">메탈릭·펄·벨벳 등 독특한 효과의 고급 도장</p></div></div>
+          <div class="col-md-6 col-lg" data-aos="fade-up" data-aos-delay="100"><div class="svc"><i class="fa-solid fa-palette"></i><h4>아트페인트</h4><small>ART PAINT</small><p class="mt-3 mb-0 small">공간을 작품으로 만드는 맞춤형 아트 마감</p></div></div>
+          <div class="col-md-6 col-lg" data-aos="fade-up" data-aos-delay="200"><div class="svc"><i class="fa-solid fa-flask"></i><h4>특수페인트</h4><small>FUNCTIONAL PAINT</small><p class="mt-3 mb-0 small">현장 조건에 맞춘 기능성 특수 도료 시공</p></div></div>
+          <div class="col-md-6 col-lg" data-aos="fade-up" data-aos-delay="300"><div class="svc"><i class="fa-solid fa-trowel"></i><h4>스투코</h4><small>STUCCO WORK</small><p class="mt-3 mb-0 small">흙손으로 쌓아 올리는 자연스러운 입체 질감</p></div></div>
+          <div class="col-md-6 col-lg" data-aos="fade-up" data-aos-delay="400"><div class="svc"><i class="fa-solid fa-trowel-bricks"></i><h4>플라스터</h4><small>PLASTER WORK</small><p class="mt-3 mb-0 small">석회·미장 기반의 깊이 있는 벽면 마감</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- section3 : 시공 사례 -->
+  <div class="section" id="section-3">
+    <div id="section3" style="height:100%; width:100%">
+      <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-end mb-4" data-aos="fade-up">
+          <div>
+            <p class="en text-color mb-2" style="letter-spacing:.3em">PORTFOLIO</p>
+            <h2 class="display-6 fw-light mb-0">시공 사례</h2>
+          </div>
+          <a href="https://www.instagram.com/vartkorea/" target="_blank" class="btn btn-outline-dark rounded-0 px-4">더 보기 <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-2">
+          <div class="col-6 col-lg-4" data-aos="zoom-in"><div class="pf"><div class="tex tex-5"></div><div class="cap"><small>STUCCO</small><div>카페 인테리어 벽면</div></div></div></div>
+          <div class="col-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100"><div class="pf"><div class="tex tex-6"></div><div class="cap"><small>SPECIAL PAINT</small><div>호텔 로비 메탈릭 도장</div></div></div></div>
+          <div class="col-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200"><div class="pf"><div class="tex tex-1"></div><div class="cap"><small>PLASTER</small><div>주택 거실 플라스터</div></div></div></div>
+          <div class="col-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300"><div class="pf"><div class="tex tex-3"></div><div class="cap"><small>ART PAINT</small><div>매장 포인트 아트월</div></div></div></div>
+          <div class="col-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400"><div class="pf"><div class="tex tex-2"></div><div class="cap"><small>STUCCO</small><div>레스토랑 아치 벽</div></div></div></div>
+          <div class="col-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500"><div class="pf"><div class="tex tex-4"></div><div class="cap"><small>SPECIAL PAINT</small><div>오피스 라운지</div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- section4 : footer -->
+  <div class="section auto" id="section-4">
+    <footer>
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="en mb-3" style="font-size:1.6rem; letter-spacing:.35em; color:#fff; font-weight:300">V-<b style="color:var(--gold)">ART</b></div>
+            <p class="small lh-lg mb-0">스페셜페인트 · 아트페인트 · 특수페인트 · 스투코 · 플라스터 시공 전문</p>
+          </div>
+          <div class="col-lg-4">
+            <h6 class="text-white mb-3">문의하기</h6>
+            <p class="small mb-1"><i class="fa-solid fa-phone me-2"></i>전화번호를 입력하세요</p>
+            <p class="small mb-1"><i class="fa-solid fa-envelope me-2"></i>이메일을 입력하세요</p>
+            <p class="small mb-0"><i class="fa-solid fa-globe me-2"></i><a href="http://vart.kr" target="_blank">vart.kr</a></p>
+          </div>
+          <div class="col-lg-3">
+            <h6 class="text-white mb-3">SNS</h6>
+            <div class="sns">
+              <a href="https://www.facebook.com/vartkorea" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="https://www.instagram.com/vartkorea/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+        <hr style="border-color:#333" class="my-4">
+        <p class="small mb-0 en"><i class="fa-regular fa-copyright"></i> 2026. V-ART. ALL RIGHTS RESERVED.</p>
+      </div>
+    </footer>
+  </div>
+
+</div>
+
+<div class="test-badge">테스트 사이트</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+(function () {
+  var fp = document.getElementById('fullpage');
+  var sections = Array.prototype.slice.call(fp.querySelectorAll(':scope > .section'));
+  var header = document.getElementById('header');
+  var nav = document.getElementById('fp-nav');
+
+  // 메인 슬라이드 (Alleys 기본값: 4000ms)
+  new Swiper('#section0 .swiper', {
+    loop: true, effect: 'fade', speed: 1200,
+    autoplay: { delay: 4000, disableOnInteraction: false },
+    pagination: { el: '.swiper-pagination', clickable: true }
+  });
+
+  // 등장 애니메이션
+  var rv = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('aos-animate', e.isIntersecting); });
+  }, { root: fp, threshold: 0.15 });
+  document.querySelectorAll('[data-aos]').forEach(function (el) {
+    var d = el.getAttribute('data-aos-delay'); if (d) el.style.transitionDelay = d + 'ms';
+    rv.observe(el);
+  });
+
+  // 오른쪽 점 내비게이션
+  sections.forEach(function (s) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = '#' + s.id;
+    li.appendChild(a); nav.appendChild(li);
+  });
+
+  // 메뉴 링크 → 섹션 이동
+  document.querySelectorAll('a[href^="#section-"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); document.getElementById('gnb').classList.remove('open'); }
+    });
+  });
+  document.getElementById('menuBtn').addEventListener('click', function () {
+    document.getElementById('gnb').classList.toggle('open');
+  });
+
+  // 현재 섹션 표시 + 헤더 색상 전환 (원본 onLeave 동작)
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        var idx = sections.indexOf(en.target);
+        nav.querySelectorAll('a').forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+        header.classList.toggle('bg-white', idx !== 0);
+      }
+    });
+  }, { root: fp, threshold: 0.55 });
+  sections.forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>
